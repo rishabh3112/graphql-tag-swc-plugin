@@ -61,13 +61,13 @@ where
         for import_specifier in &mut node.specifiers {
             match import_specifier {
                 ImportSpecifier::Named(specifier) => {
-                    let local_name_string = specifier.local.sym.to_string();
+                    let local_name_string = specifier.local.sym.as_str().to_string();
                     let mut import_name = local_name_string.clone();
 
                     match &specifier.imported {
                         Some(import_export_name) => match import_export_name {
                             ModuleExportName::Ident(ident) => {
-                                import_name = ident.clone().sym.to_string()
+                                import_name = ident.clone().sym.as_str().to_string()
                             }
                             ModuleExportName::Str(_) => {}
                         },
@@ -83,7 +83,7 @@ where
                 }
 
                 ImportSpecifier::Default(specifier) => {
-                    let local_name_string = specifier.local.sym.to_string();
+                    let local_name_string = specifier.local.sym.as_str().to_string();
                     gql_tag_local_name = Some(local_name_string);
                     break;
                 }
@@ -99,7 +99,7 @@ where
         let valid_import_source = self
             .config
             .import_sources
-            .contains(&node.src.value.to_string());
+            .contains(&node.src.value.as_str().unwrap_or("").to_string());
 
         if valid_import_source {
             self.active_gql_tag_identifiers
@@ -112,7 +112,7 @@ where
             if let Some(tag) = tag_tpl.tag.as_mut_ident() {
                 if !self
                     .active_gql_tag_identifiers
-                    .contains(&tag.sym.to_string())
+                    .contains(&tag.sym.as_str().to_string())
                 {
                     return;
                 }

@@ -7,6 +7,11 @@
 
 SWC plugin alternative to `babel-plugin-graphql-tag`.
 
+## Compatibility
+
+The plugin is built against `swc_core` 47.0.2, the ABI used by
+`@swc/core` 1.15.0. It is compatible with `@swc/core` 1.15.0 and newer.
+Rebuild the Wasm binary when changing the pinned `swc_core` version.
 
 ## Installation
 

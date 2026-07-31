@@ -8,7 +8,7 @@ edition = "2021"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-swc_core = { version = "16.0.0", features = [
+swc_core = { version = "=47.0.2", features = [
   "ecma_plugin_transform",
   "__parser",
 ] }
@@ -18,8 +18,8 @@ serde = "1.0.193"
 serde_json = "1.0.108"
 
 [dev-dependencies]
-testing = "0.35.24"
+testing = "18.0.0"
 
-# .cargo/config defines few alias to build plugin.
-# cargo build-wasi generates wasm-wasi32 binary
+# .cargo/config.toml defines a few aliases to build the plugin.
+# cargo build-wasi generates wasm32-wasip1 binary
 # cargo build-wasm32 generates wasm32-unknown-unknown binary.

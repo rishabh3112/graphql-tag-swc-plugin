@@ -96,10 +96,12 @@ where
             return;
         }
 
+        let import_source = node.src.value.to_string_lossy();
         let valid_import_source = self
             .config
             .import_sources
-            .contains(&node.src.value.to_string());
+            .iter()
+            .any(|source| source == import_source.as_ref());
 
         if valid_import_source {
             self.active_gql_tag_identifiers

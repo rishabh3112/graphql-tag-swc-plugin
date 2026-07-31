@@ -5,7 +5,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-swc_core = { version = "16.0.0", features = [
+swc_core = { version = "=47.0.2", features = [
   "ecma_plugin_transform",
   "__parser",
 ] }
